@@ -1,0 +1,74 @@
+<div style="padding: 20px;">
+  <h1>Gestión de Posts</h1>
+
+  <h2>Listado de Posts</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>UserID</th> 
+        <th>Title</th>
+        <th>Cuerpo</th> 
+        <th>Acciones</th> 
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let post of posts">
+        <td>{{ post.id }}</td>
+        <td>{{ post.userId }}</td> 
+        <td>{{ post.title }}</td>
+        <td>{{ post.body | slice:0:50 }}...</td> 
+        <td>
+          <button class="action-edit" (click)="selectPostToEdit(post)">Editar</button>
+          <button class="action-delete" (click)="selectPostToDelete(post)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Agregar Nuevo Post</h2>
+  <form (ngSubmit)="addPost()">
+    <input type="number" [(ngModel)]="newPost.userId" name="newUserId" placeholder="User ID" required>
+    <input type="text" [(ngModel)]="newPost.title" name="newTitle" placeholder="Título" required>
+    <textarea [(ngModel)]="newPost.body" name="newBody" placeholder="Cuerpo del Post" required></textarea>
+    <button type="submit">Guardar Post</button>
+  </form>
+
+  <hr>
+
+  <div class="modal-overlay" *ngIf="isEditModalVisible">
+    <div class="modal-content">
+      <h2>Editar Post (ID: {{ selectedPost?.id }})</h2> 
+      
+      <form (ngSubmit)="updateSelectedPost()">
+        <label>User ID:</label>
+        <input type="number" [(ngModel)]="selectedPost!.userId" name="editUserId" required>
+        
+        <label>Título:</label>
+        <input type="text" [(ngModel)]="selectedPost!.title" name="editTitle" required>
+        
+        <label>Cuerpo:</label>
+        <textarea [(ngModel)]="selectedPost!.body" name="editBody" required></textarea>
+        
+        <div class="modal-actions">
+          <button type="submit" class="primary-btn">Guardar Cambios</button>
+          <button type="button" class="cancel-btn" (click)="closeModals()">Cancelar</button> 
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-overlay" *ngIf="isDeleteModalVisible">
+    <div class="modal-content small-modal">
+      <h2>Confirmar Eliminación</h2> 
+      <p>¿Estás seguro de eliminar el Post: <strong>"{{ selectedPost?.title }}"</strong>?</p>
+      
+      <div class="modal-actions confirm-actions">
+        <button type="button" class="delete-btn" (click)="deleteSelectedPost()">Sí, Eliminar</button>
+        <button type="button" class="cancel-btn" (click)="closeModals()">Cancelar</button> 
+      </div>
+    </div>
+  </div>
+  </div>
